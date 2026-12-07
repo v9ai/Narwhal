@@ -4,6 +4,8 @@ All notable changes to Narwhal are documented in this file. Releases after 0.52.
 
 ## [Unreleased]
 
+## [0.55.0] - 2026-12-07
+
 ### Changed
 
 - **Breaking.** Configure clients that connect through HAProxy to use HTTP/1.1. The plain listeners on SSH hosts and Kubernetes and the TLS listener on SSH hosts accept HTTP/1.0 and HTTP/1.1. A client that sends the HTTP/2 preface receives `HTTP/1.1 405 Method Not Allowed`. Over TLS, HAProxy advertises only `http/1.1` through ALPN. A client that offers only `h2` may abort when negotiation selects no protocol. Go's HTTP/2 transport and gRPC abort in this case. A client that proceeds by sending the HTTP/2 preface receives HTTP 405.
@@ -569,7 +571,8 @@ Narwhal's initial public release routes LLM inference across prefill and decode 
 
 See the configuration reference for defaults and the measurement guide for deployment requirements.
 
-[Unreleased]: https://github.com/athrael-soju/Narwhal/compare/v0.54.0...HEAD
+[Unreleased]: https://github.com/athrael-soju/Narwhal/compare/v0.55.0...HEAD
+[0.55.0]: https://github.com/athrael-soju/Narwhal/compare/v0.54.0...v0.55.0
 [0.54.0]: https://github.com/athrael-soju/Narwhal/compare/v0.53.1...v0.54.0
 [0.53.1]: https://github.com/athrael-soju/Narwhal/compare/v0.53.0...v0.53.1
 [0.53.0]: https://github.com/athrael-soju/Narwhal/compare/v0.52.1...v0.53.0
