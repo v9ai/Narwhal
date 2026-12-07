@@ -24,6 +24,7 @@ All notable changes to Narwhal are documented in this file. Releases after 0.52.
 
 ### Fixed
 
+- When an engine rejects a client's request with HTTP 400, 413 or 422, the router returns the same status with the engine's reason, instead of HTTP 502. Clients that retry 5xx responses no longer resend a request that cannot succeed. Engine 401 and 403 responses, and rejections that name a field the router sets, still return 502.
 - When all decode engines are full, the router distributes additional requests across them if the fleet has no attested sequence limit or if no request's output length can be estimated. Local fleets are one example of the first case.
 - The router reads the sequence limit of an attested llama.cpp engine from `--parallel`, and reports it as `sequence_limit` in `/narwhal/state`.
 - `narwhal deploy plan` and `run` use the model's layer layout when estimating the first-token budget. For affected hybrid, sliding-window and compressed models at 32K tokens, the old estimate overstated the KV term by a factor of 2 to 12. Some of these models received an `exceeds` verdict even when the revised estimate gives `fits` or `close`.
